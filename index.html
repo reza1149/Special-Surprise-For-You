@@ -1578,7 +1578,7 @@ Meskipun sekarang kita masih terpisah jarak, inget ya kalau aku bakal selalu ada
       el.classList.add("shake");
     }
 
-    function togglePasswordVisibility(inputId, btn) {
+        function togglePasswordVisibility(inputId, btn) {
       const inp = document.getElementById(inputId);
       if (inp.type === "password") {
         inp.type = "text";
@@ -1588,6 +1588,11 @@ Meskipun sekarang kita masih terpisah jarak, inget ya kalau aku bakal selalu ada
         btn.textContent = "🙈";
       }
     }
+
+    // Otomatis bikin password terlihat & monyet melek saat web dibuka
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('input[type="password"]').forEach(inp => inp.type = "text");
+    });
 
     // Floating background particles
     function initParticles() {
